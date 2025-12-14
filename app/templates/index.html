@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tareas</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/static/manifest.json">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 Lista de Tareas</h1>
+
+    <div class="form">
+        <input type="text" id="title" placeholder="Título de la tarea">
+        <textarea id="description" placeholder="Descripción"></textarea>
+        <button onclick="addTask()">Agregar</button>
+    </div>
+
+    <ul id="tasks"></ul>
+</div>
+
+<script src="/static/js/app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/static/service-worker.js');
+}
+</script>
+
+</body>
+</html>
